@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: FKDisplay-Regular;
+  src: url('/fonts/FKDisplay-Regular.woff2') format('woff2'),
+    url('/fonts/FKDisplay-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer utilities {
+  /* Lot status badges */
+  .available { background-color: #e5f6ff; color: #146dff; }
+  .sold { background-color: #eff0f3; color: #546176; }
+  .pending { background-color: #fff7ed; color: #ff9332; }
+  .resale { background-color: #f3e8ff; color: #9333ea; }
+
+  .hover-scrollbar { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+  .hover-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+  .hover-scrollbar::-webkit-scrollbar-track { background: transparent; }
+  .hover-scrollbar::-webkit-scrollbar-thumb { background: transparent; border-radius: 10px; }
+  .hover-scrollbar:hover { scrollbar-color: #929cab transparent; overflow-y: overlay !important; }
+  .hover-scrollbar:hover::-webkit-scrollbar-thumb { background: #929cab; }
+}
+
+/* Fallback brand colours; the real ones are set on <html> from src/lib/site.js */
+:root {
+  --brand-primary: #146dff;
+  --brand-primary-light: #e5f6ff;
+  --brand-primary-dark: #0032a0;
+}
+
+html { box-sizing: border-box; color-scheme: light; }
+*, *::before, *::after { box-sizing: inherit; font-family: FKDisplay-Regular, sans-serif; }
+body * { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; scroll-behavior: smooth; }
+body { padding: 0; margin: 0; box-sizing: border-box; font-family: FKDisplay-Regular, sans-serif; }
+li, ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
+html:focus-within { scroll-behavior: smooth; }
+img, picture, svg, video, canvas {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+  font-style: italic;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+input, button, textarea, select { font: inherit; }
+a { display: block; }
+a, a:hover { text-decoration: none; }
+h1, h2, h3, h4, h5, h6, p { margin: 0; padding: 0; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Type scale */
+.heading-M { font-size: 20px; line-height: 32px; }
+.heading-S { font-size: 16px; line-height: 20px; font-weight: 500; }
+h1 { font-size: 38px; line-height: 48px; letter-spacing: -0.72px; font-weight: 400; }
+h2 { font-size: 28px; line-height: 36px; letter-spacing: -0.48px; font-weight: 400; }
+h3 { font-size: 26px; line-height: 32px; letter-spacing: -0.42px; font-weight: 500; }
+h4 { font-size: 24px; line-height: 28px; letter-spacing: -0.36px; font-weight: 400; }
+h5 { font-size: 20px; line-height: normal; letter-spacing: -0.2px; font-weight: 400; }
+.heading-h5 { font-size: 20px; line-height: 28px; letter-spacing: -0.2px; font-weight: 400; }
+h6 { font-size: 18px; line-height: normal; letter-spacing: -0.18px; font-weight: 500; }
+.signal-text-l { font-size: 16px; line-height: 18px; font-weight: 400; }
+.signal-text-s-500 { font-size: 14px; line-height: 20px; font-weight: 500; }
+.signal-text-xs { font-size: 13px; line-height: normal; font-weight: 400; }
+.signal-text-xxs { font-size: 12px; line-height: 14px; font-weight: 400; }
+.signal-text-s { font-size: 14px; line-height: 16px; font-weight: 400; }
+.signal-text-xxxs { font-size: 10px; line-height: 12px; font-weight: 400; font-style: normal; }
+.input-text {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  font-style: normal;
+  height: 44px;
+  border-color: #e6e6e7 !important;
+}
+
+.map-overlay { font: 400 11px Roboto, Arial, sans-serif; }
+.maplibregl-map .maplibregl-ctrl-attrib { padding: 0 6px; white-space: nowrap; }
+.maplibregl-map .maplibregl-ctrl-attrib-inner, .maplibregl-map .maplibregl-ctrl-attrib a { font: 400 10px/14px Roboto, Arial, sans-serif; }
+.maplibregl-map .maplibregl-ctrl-attrib a { display: inline; }
+
+@media (max-width: 640px) {
+  h1 { font-size: 20px; line-height: 24px; font-weight: 400; font-style: normal; }
+  .signal-text-xxs { font-size: 10px; line-height: 12px; }
+}

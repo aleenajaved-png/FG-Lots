@@ -1,0 +1,90 @@
+{
+  "main-entity": "Lot",
+  "notAvailable": "N/A",
+  "noDataAvailable": "No Data Available",
+  "less": "Less",
+  "mapLoading": "The Map is rendering, Please wait for a while. It may take some time.",
+  "disclaimer": "Switch to desktop for better experience.",
+  "button": {
+    "apply": "Apply",
+    "cancel": "Cancel",
+    "submitExpressionInterest": "Submit Your Interest",
+    "fullView": "Full View",
+    "listView": "List View",
+    "acknowledge": "Acknowledge"
+  },
+  "popover": {
+    "price": "Lot Value",
+    "priceRange": "Lot Value Range",
+    "min": "Min ($)",
+    "max": "Max ($)",
+    "error": "Minimum price must be less than maximum price"
+  },
+  "map": {
+    "error": {
+      "loading": "There was an error loading the Map. Please try again later."
+    },
+    "leadHeat": {
+      "title": "Lead heat map",
+      "fewer": "Fewer leads",
+      "more": "More leads",
+      "note": "Approximate areas, sample data"
+    }
+  },
+  "customer": {
+    "addressSearch": {
+      "placeholder": "Address, zip-code, city or state"
+    },
+    "card": {
+      "title-1": "Explore Opportunities",
+      "title-2": "Submit your Interest",
+      "title-3": "Start Building Success",
+      "body-1": "Browse available locations, assess each market’s potential, and find the perfect spot to start your business.",
+      "body-2": "Found the right fit? Submit your Expression of Interest (EOI) and take the next step toward ownership.",
+      "body-3": "Once your location is secured, it’s time to launch! Turn interest into loyal customers with the support and resources of our proven system."
+    },
+    "dashboard": {
+      "tabs": {
+        "all": "All",
+        "available": "Available",
+        "pending": "Pending",
+        "sold": "Sold",
+        "resale": "Resale"
+      },
+      "noResult": "No Results Found.",
+      "noResultDescription": "There are no results for this search.",
+      "selected": "Selected ({count})"
+    },
+    "mapView": {
+      "allMarkets": "All Lots",
+      "availableMarkets": "Available Lots",
+      "pendingMarkets": "Pending Lots",
+      "soldMarkets": "Sold Lots",
+      "resaleMarkets": "Resale Lots"
+    },
+    "franchiseSteps": {
+      "heading": "Ready to Own a Franchise?",
+      "description": "With available markets across the U.S. and Canada, {tenantName} interactive map helps you explore where your future as a business owner could begin. Each location is more than just a place—it’s a chance to build a legacy with the support of a trusted brand. And as we prepare to expand globally, now is the perfect time to join a network focused on growth, innovation, and impact."
+    },
+    "list": {
+      "lotsMarketplace": "Lots Marketplace",
+      "description": "Explore lots and submit EOI - Expression of Interest form.",
+      "howItWorks": "How it Works"
+    },
+    "DetailCard": {
+      "lastSoldAt": "Last Sold At",
+      "signalFinancingAvailable": "{tenantName} Financing Available",
+      "population": "Population",
+      "zipcodes": "Zip Codes",
+      "serviceArea": "service area",
+      "price": "Lot Value"
+    }
+  },
+  "interestForm": {
+    "heading": "Interested in owning Lots?",
+    "multiLotSubtitle": "Please submit your interest against selected lots, {tenantName} business team will review this and get back to you.",
+    "addMore": "Add more",
+    "PriceHistory": "Price History",
+    "NoPriceHistoryAvailable": "No price history available"
+  }
+}
