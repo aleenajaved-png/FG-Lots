@@ -1,3 +1,6 @@
+/** Of latitude. Multiply by the cosine of the latitude for longitude. */
+export const METERS_PER_DEGREE = 111320;
+
 /** Helpers for GeoJSON Polygon and MultiPolygon boundaries. */
 const toPolygons = ({ type, coordinates }) => (type === 'Polygon' ? [coordinates] : coordinates);
 

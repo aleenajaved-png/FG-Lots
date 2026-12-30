@@ -21,6 +21,10 @@ Buyers browse lots on a map and express interest in one. The API calls lots "mar
 4. Colour the heat map like fire and weather maps: blue flame edge, yellow, orange, red. The first
    version was all rose and maroon, and was rejected.
 5. Make the project exportable, with this context for the next AI model.
+6. Under the heat map, make lots light grey instead of blue, including hovered and selected ones.
+7. Make the heat map clearer and more detailed at every zoom level, with smooth edges between colours.
+8. Try a Layout B, switched from the header: lot counts first, then lots in their status colours with no
+   heat, then the heat map as a third layer on zooming in. Layout A stays as it was, for comparison.
 
 ## Run it
 
@@ -64,18 +68,25 @@ The welcome dialog shows once per browser tab session.
   1. `country`: one bubble per state with its number of lots
   2. `state`: every lot boundary, plus the heat map
   3. `market`: one lot's zip codes, plus nearby lots loaded as you pan
+- `src/components/marketplace/LayoutSwitch.jsx` switches layouts, and `/?layout=b` links to one. In B,
+  `LotsMap` gets `heatOnZoom`: heat waits until the user zooms in 1.5 levels (`HEAT_ZOOM_THRESHOLD`,
+  two clicks on +) or opens a lot.
 - Zooming out two steps from where a view settled returns to the level above.
 - Copy is in `src/messages/en.json`. Brand details are in `src/lib/site.js`.
 - Tailwind breakpoints are **max-width**: `md:` means 991px and below.
 
 ### Leads and heat map
 
-- `src/lib/mock-leads.js`: 3 to 60 leads per lot, scaled by population, clustered around a few spots
-  inside the real boundary. Seeded by lot ID, so they are the same on every visit.
+- `src/lib/mock-leads.js`: 3 to 300 leads per lot, scaled by population, clustered in neighbourhoods
+  around a few busy spots inside the real boundary. Seeded by lot ID, so they are the same on every visit.
 - `src/lib/lead-heat.js`: turns leads into heat. Colours are the `FLAME` list, which also drives the
-  legend. Blur is a fixed distance on the ground, so zooming in never singles out a lead. Keep that.
+  legend. Keep these privacy rules:
+  - Leads are merged into small areas first, and only the areas' centres reach the map.
+  - Zooming in tightens the blur for more detail, but stops at `DETAIL_BLUR_METERS` (250 m).
+  - Each area's blur always takes in at least 8 leads (`MIN_LEADS_IN_BLUR`), so a lone lead stays vague.
+  Brightness is worked out per lot at each of `HEAT_ZOOMS`, so colours hold steady while zooming.
 - `src/components/map/LeadHeatControl.jsx`: legend and on/off switch. Off restores solid lot colours.
-- The country view has no heat map: boundaries only load once a state is open.
+- The country view has no heat map in either layout: boundaries only load once a state is open.
 
 ### Background map
 
@@ -104,7 +115,8 @@ Not tested: submitting the interest form (on purpose).
 
 Known rough edges:
 
-- "Available" lots are blue and so is the cool edge of the heat map. A violet edge is an option.
+- With the heat map on, available and sold lots are both grey (sold slightly darker), so they look alike.
+  Pending and resale keep pale tints. Colours are `UNDER_HEAT` in `src/lib/map-styles.js`.
 - Heat can spill slightly past a lot's boundary, because MapLibre cannot clip a heat map to a shape.
 - FK Display is a commercial font. Check the licence before any public launch.
 - The live site's tracking scripts were left out on purpose.
@@ -113,6 +125,7 @@ Known rough edges:
 
 Nothing is half finished. Open questions for the owner:
 
-1. Should each lot show its number of leads (card, popup and details)? Suggested, not answered yet.
-2. Should the first US map show heat too? It would need totals per state from the API or mock data.
-3. Should the interest form point to a test HubSpot form while this is a prototype?
+1. Layout A or Layout B? Once chosen, remove the switch, `useLayout`, `LAYOUTS` and the unused path.
+2. Should each lot show its number of leads (card, popup and details)? Suggested, not answered yet.
+3. Should the first US map show heat too? It would need totals per state from the API or mock data.
+4. Should the interest form point to a test HubSpot form while this is a prototype?

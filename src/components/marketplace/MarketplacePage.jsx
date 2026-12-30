@@ -7,9 +7,10 @@ import { PanelToggleIcon } from '@/components/icons';
 import { Button } from '@/components/ui/button';
 import { MarketListProvider, useMarketList } from '@/context/MarketListProvider';
 import { MarketStatsProvider } from '@/context/MarketStatsProvider';
+import { useLayout } from '@/hooks/useLayout';
 import { parseAddress } from '@/lib/address';
 import { getAddress } from '@/lib/api';
-import { STEPS_ACKNOWLEDGED_KEY } from '@/lib/constants';
+import { LAYOUTS, STEPS_ACKNOWLEDGED_KEY } from '@/lib/constants';
 import { AddressSearch } from './AddressSearch';
 import { DesktopNotice } from './DesktopNotice';
 import { Header } from './Header';
@@ -53,6 +54,7 @@ function Marketplace() {
     loadNextPage,
   } = useMarketList();
 
+  const [layout, setLayout] = useLayout();
   const [showNotice, setShowNotice] = useState(true);
   const [showSteps, setShowSteps] = useState(
     () => !sessionStorage.getItem(STEPS_ACKNOWLEDGED_KEY),
@@ -105,7 +107,7 @@ function Marketplace() {
 
   return (
     <div className="flex h-screen flex-col relative">
-      <Header />
+      <Header layout={layout} onLayoutChange={setLayout} />
       <div className="flex md:grid h-[calc(100vh-78px)] mt-[78px]">
         <div
           className={`flex h-full flex-col max-w-[528px] border-r-1 border-gray-50 md:order-1 md:max-w-full md:fixed md:bottom-0 ${
@@ -167,6 +169,7 @@ function Marketplace() {
             containerClass="h-full md:h-[calc(100vh-160px)] xsm:h-[calc(100vh-161px)]"
             mapView={mapView}
             queryParams={queryParams}
+            heatOnZoom={layout === LAYOUTS.b}
             legendClass={showNotice ? 'sm:top-[36px] xsm:top-[18px]' : 'xsm:top-[0px]'}
             onStatusChange={handleStatusChange}
             onMarketLoad={(market) =>

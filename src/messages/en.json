@@ -28,8 +28,14 @@
       "title": "Lead heat map",
       "fewer": "Fewer leads",
       "more": "More leads",
-      "note": "Approximate areas, sample data"
+      "note": "Approximate areas, sample data",
+      "zoomIn": "Zoom in or open a lot to see where leads are"
     }
+  },
+  "layoutSwitch": {
+    "label": "Layout",
+    "a": { "name": "Layout A", "hint": "Heat map shows as soon as a state is open" },
+    "b": { "name": "Layout B", "hint": "Lots first, then the heat map when you zoom in" }
   },
   "customer": {
     "addressSearch": {

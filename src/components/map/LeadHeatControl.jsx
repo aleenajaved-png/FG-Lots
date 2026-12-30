@@ -1,11 +1,25 @@
 import { useTranslations } from 'next-intl';
 import { FLAME_GRADIENT } from '@/lib/lead-heat';
 
-/** Switches the lead heat map on and off, and explains its colours. */
-export function LeadHeatControl({ active, onToggle }) {
+const CARD_CLASS =
+  'absolute bottom-6 left-[24px] w-[196px] rounded-xsm bg-white p-3 signal-text-xxs text-gray-900 shadow-mapDo xsm:left-[10px] xsm:w-[150px] xsm:p-2';
+
+/**
+ * Switches the lead heat map on and off, and explains its colours. Says how to reach the heat map
+ * when the current zoom doesn't show it (`inReach`).
+ */
+export function LeadHeatControl({ active, inReach, onToggle }) {
   const t = useTranslations('map.leadHeat');
+  if (!inReach) {
+    return (
+      <div className={CARD_CLASS}>
+        {t('title')}
+        <p className="mt-1 text-gray-500">{t('zoomIn')}</p>
+      </div>
+    );
+  }
   return (
-    <div className="absolute bottom-6 left-[24px] w-[196px] rounded-xsm bg-white p-3 signal-text-xxs text-gray-900 shadow-mapDo xsm:left-[10px] xsm:w-[150px] xsm:p-2">
+    <div className={CARD_CLASS}>
       <button
         type="button"
         role="switch"
