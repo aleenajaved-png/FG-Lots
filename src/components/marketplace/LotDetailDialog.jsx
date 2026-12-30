@@ -3,14 +3,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { LotDetail } from './LotDetail';
 
 /** `locked` keeps the dialog open underneath the interest form. */
-export function LotDetailDialog({
-  lot,
-  locked,
-  leadsByZoom,
-  onNearbyLotClick,
-  onClose,
-  onSubmitInterest,
-}) {
+export function LotDetailDialog({ lot, locked, onNearbyLotClick, onClose, onSubmitInterest }) {
   if (!lot) return null;
 
   const close = () => {
@@ -49,7 +42,6 @@ export function LotDetailDialog({
         </DialogHeader>
         <LotDetail
           lot={lot}
-          leadsByZoom={leadsByZoom}
           onNearbyLotClick={onNearbyLotClick}
           onSubmitInterest={() => onSubmitInterest(lot)}
         />

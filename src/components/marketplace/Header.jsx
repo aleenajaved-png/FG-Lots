@@ -1,9 +1,8 @@
 import Image from 'next/image';
 import { MailIcon, PhoneIcon } from '@/components/icons';
 import { site } from '@/lib/site';
-import { LayoutSwitch } from './LayoutSwitch';
 
-export function Header({ layout, onLayoutChange }) {
+export function Header() {
   const { logoRedirectLink, contactEmail, contactPhone } = site.header;
   return (
     <header className="fixed top-0 left-0 flex items-center justify-between px-xxl border-b border-gray-50 z-50 min-h-[78px] xsm:flex-col xsm:p-sm xsm:px-lg xsm:gap-lg xsm:justify-start xsm:items-start bg-white w-full">
@@ -16,7 +15,6 @@ export function Header({ layout, onLayoutChange }) {
         </span>
       </div>
       <div className="flex items-center justify-start gap-5">
-        <LayoutSwitch layout={layout} onChange={onLayoutChange} />
         <span className="flex gap-sm signal-text-s text-black xsm:text-xs">
           <MailIcon />
           {contactEmail}

@@ -23,13 +23,6 @@ import { ZoomControl } from './ZoomControl';
 const NO_PARAMS = {};
 const INTERACTIVE_LAYERS = ['zip-codes-fill', 'lots-fill'];
 const FIT_PADDING = 45;
-const SINGLE_TOOLBAR = 'top-[24px] left-[24px] xsm:top-[10px] xsm:left-[10px]';
-/**
- * Stacks when there's no room beside the status legend. On tablets and phones it clears the search
- * panel, which covers the top of the map and grows as its text wraps.
- */
-const MAIN_TOOLBAR =
-  'top-[24px] left-[24px] [@media(max-width:1380px)]:flex-col md:top-[96px] xsm:top-[108px] xsm:left-[10px] [@media(max-width:374px)]:top-[134px]';
 /** Zooming out this many levels from where the view settled leaves the current level. */
 const ZOOM_OUT_THRESHOLD = 2;
 
@@ -49,13 +42,9 @@ const Overlay = ({ coordinates, zIndex, children }) => (
 /**
  * Three levels: country (count bubble per state) -> state (every lot boundary) -> market (one lot's
  * zip codes, plus surrounding lots as you pan). `single` renders one lot with no controls around it.
- * `toolbar` goes in the top-left corner. The leads switch sits next to it, or to the left of the zoom
- * buttons with `leadsByZoom`.
  */
 export function LotsMap({
   single = false,
-  leadsByZoom = false,
-  toolbar,
   containerClass,
   legendClass,
   mapView,
@@ -251,8 +240,7 @@ export function LotsMap({
 
   if (hasFailed) {
     return (
-      <div className="relative w-full h-full signal-text-s text-center flex justify-center items-center text-wrap p-4">
-        <div className="absolute top-[24px] left-[24px]">{toolbar}</div>
+      <div className="w-full signal-text-s text-center flex justify-center items-center text-wrap p-4">
         {t('map.error.loading')}
       </div>
     );
@@ -260,9 +248,6 @@ export function LotsMap({
 
   const lotStyle = lotPaint(hover.highlightedLotId, showHeat);
   const zipCodeStyle = zipCodePaint(searchedZipCode?.code, showHeat);
-  const leadsSwitch = !loading && mapView.level !== MAP_LEVELS.country && (
-    <LeadHeatControl active={showHeat} onToggle={() => setShowHeat(!showHeat)} />
-  );
   const labelLot = lotsById.get(hover.labelLotId);
   const labelZipCode = market?.zipCodes?.find(({ code }) => code === hover.labelZipCode);
 
@@ -389,11 +374,9 @@ export function LotsMap({
         </div>
       )}
       {map && !loading && <ZoomControl map={map} />}
-      <div className={`absolute flex items-start gap-3 ${single ? SINGLE_TOOLBAR : MAIN_TOOLBAR}`}>
-        {toolbar}
-        {!leadsByZoom && leadsSwitch}
-      </div>
-      {leadsByZoom && <div className="absolute bottom-6 right-[62px] xsm:bottom-9">{leadsSwitch}</div>}
+      {!loading && mapView.level !== MAP_LEVELS.country && (
+        <LeadHeatControl active={showHeat} onToggle={() => setShowHeat(!showHeat)} />
+      )}
       {!single && (
         <MapLegend
           className={legendClass}

@@ -28,6 +28,9 @@ Buyers browse lots on a map and express interest in one. The API calls lots "mar
    Replaced by 10.
 9. Rename the heat map switch to "Show leads", move it to the top, and drop the "sample data" note.
 10. Go with Layout A. Layout B is now a copy of A with "Show leads" to the left of the zoom buttons.
+11. Keep only that Layout B and remove the layout switcher. Both earlier versions are in git: commit
+    `6a16ad9` (heat held back until zooming in) and `5ccc76c` (switcher, with "Show leads" at the top in A).
+12. Refreshing the page always opens the full US map, not the state or lot that was open.
 
 ## Run it
 
@@ -71,11 +74,9 @@ The welcome dialog shows once per browser tab session.
   1. `country`: one bubble per state with its number of lots
   2. `state`: every lot boundary, plus the heat map
   3. `market`: one lot's zip codes, plus nearby lots loaded as you pan
-- `src/components/marketplace/LayoutSwitch.jsx` switches layouts, and `/?layout=b` links to one. The
-  only difference is where "Show leads" sits: top left in A, beside the zoom buttons in B
-  (`leadsByZoom` on `LotsMap`). The earlier B, which held heat back until zooming in, is in git
-  commit `6a16ad9`.
 - Zooming out two steps from where a view settled returns to the level above.
+- Links such as `/?country=us&state=ne` open that view, but refreshing clears them
+  (`clearUrlOnRefresh` in `src/context/MarketListProvider.jsx`).
 - Copy is in `src/messages/en.json`. Brand details are in `src/lib/site.js`.
 - Tailwind breakpoints are **max-width**: `md:` means 991px and below.
 
@@ -129,8 +130,6 @@ Known rough edges:
 
 Nothing is half finished. Open questions for the owner:
 
-1. "Show leads" at the top left (A) or beside the zoom buttons (B)? Once chosen, remove the
-   switch, `useLayout`, `LAYOUTS` and `leadsByZoom`.
-2. Should each lot show its number of leads (card, popup and details)? Suggested, not answered yet.
-3. Should the first US map show heat too? It would need totals per state from the API or mock data.
-4. Should the interest form point to a test HubSpot form while this is a prototype?
+1. Should each lot show its number of leads (card, popup and details)? Suggested, not answered yet.
+2. Should the first US map show heat too? It would need totals per state from the API or mock data.
+3. Should the interest form point to a test HubSpot form while this is a prototype?

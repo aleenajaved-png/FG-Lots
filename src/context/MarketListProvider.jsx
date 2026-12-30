@@ -15,6 +15,13 @@ const getMapLevel = ({ zipCode, state, country }) => {
   return MAP_LEVELS.country;
 };
 
+/** Refreshing starts over on the country map, so drop the deep link that opened the page. */
+function clearUrlOnRefresh() {
+  const [page] = performance.getEntriesByType('navigation');
+  if (page?.type !== 'reload' || !window.location.search) return;
+  window.history.replaceState(window.history.state, '', window.location.pathname);
+}
+
 /** The view can be deep-linked, e.g. /?country=us&state=ne&status=2&minPrice=1000 */
 function readStateFromUrl() {
   const {
@@ -102,7 +109,10 @@ function reducer(state, action) {
 }
 
 export function MarketListProvider({ children }) {
-  const [state, dispatch] = useReducer(reducer, undefined, initState);
+  const [state, dispatch] = useReducer(reducer, undefined, () => {
+    clearUrlOnRefresh();
+    return initState();
+  });
   const { queryParams, pagination, mapView, result, selectedMarket } = state;
 
   const navigate = (payload) => dispatch({ type: 'NAVIGATE', payload });

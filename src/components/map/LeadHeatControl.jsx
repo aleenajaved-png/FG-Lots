@@ -2,9 +2,9 @@ import { useTranslations } from 'next-intl';
 import { FLAME_GRADIENT } from '@/lib/lead-heat';
 
 const CARD_CLASS =
-  'w-[176px] rounded-xsm bg-white p-3 signal-text-xxs text-gray-900 shadow-mapDo xsm:w-[150px] xsm:p-2';
+  'absolute bottom-6 right-[62px] w-[176px] rounded-xsm bg-white p-3 signal-text-xxs text-gray-900 shadow-mapDo xsm:bottom-9 xsm:w-[150px] xsm:p-2';
 
-/** Switches the lead heat map on and off, and explains its colours. */
+/** Switches the lead heat map on and off, and explains its colours. Sits left of the zoom buttons. */
 export function LeadHeatControl({ active, onToggle }) {
   const t = useTranslations('map.leadHeat');
   return (

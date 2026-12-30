@@ -18,7 +18,7 @@ import { NearbyLots } from './NearbyLots';
 import { PriceHistory } from './PriceHistory';
 import { ZipCodes } from './ZipCodes';
 
-export function LotDetail({ lot, leadsByZoom, onNearbyLotClick, onSubmitInterest }) {
+export function LotDetail({ lot, onNearbyLotClick, onSubmitInterest }) {
   const t = useTranslations();
   const [serviceArea, setServiceArea] = useState(0);
   const [nearbyLots, setNearbyLots] = useState([]);
@@ -150,7 +150,6 @@ export function LotDetail({ lot, leadsByZoom, onNearbyLotClick, onSubmitInterest
             <div className="h-[450px] bg-gray-50 overflow-hidden rounded-lg">
               <LotsMap
                 single
-                leadsByZoom={leadsByZoom}
                 containerClass="h-[450px] rounded-b-lg"
                 mapView={mapView}
                 onMarketLoad={handleMarketLoad}

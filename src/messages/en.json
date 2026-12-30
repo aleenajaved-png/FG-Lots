@@ -30,11 +30,6 @@
       "more": "More leads"
     }
   },
-  "layoutSwitch": {
-    "label": "Layout",
-    "a": { "name": "Layout A", "hint": "Show leads at the top left" },
-    "b": { "name": "Layout B", "hint": "Show leads next to the zoom buttons" }
-  },
   "customer": {
     "addressSearch": {
       "placeholder": "Address, zip-code, city or state"
