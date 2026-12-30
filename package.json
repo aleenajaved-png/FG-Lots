@@ -1,0 +1,42 @@
+{
+  "name": "filtergo-lots",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "export": "sh scripts/export.sh"
+  },
+  "dependencies": {
+    "@radix-ui/react-checkbox": "^1.4.8",
+    "@radix-ui/react-dialog": "^1.3.8",
+    "@radix-ui/react-popover": "^1.5.1",
+    "@radix-ui/react-slot": "^1.5.6",
+    "@radix-ui/react-tabs": "^1.2.8",
+    "@radix-ui/react-tooltip": "^1.5.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "dayjs": "^1.11.23",
+    "fast-deep-equal": "^3.1.5",
+    "lottie-react": "^2.4.1",
+    "lucide-react": "^0.397.0",
+    "maplibre-gl": "^5.24.2",
+    "next": "^14.2.35",
+    "next-intl": "^3.26.5",
+    "query-string": "^9.5.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-map-gl": "^8.2.0",
+    "tailwind-merge": "^2.3.0"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.7.1",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^14.2.35",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^3.4.4",
+    "tailwindcss-animate": "^1.0.7"
+  }
+}
