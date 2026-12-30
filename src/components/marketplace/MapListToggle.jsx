@@ -8,7 +8,7 @@ export function MapListToggle({ showList, onClick }) {
   return (
     <Button
       variant="outlineNoBorder"
-      className="p-3 shadow-mapDo gap-2.5 signal-text-xxs text-black absolute top-[24px] left-[24px] md:hidden"
+      className="p-3 shadow-mapDo gap-2.5 signal-text-xxs text-black md:hidden"
       onClick={onClick}
     >
       {showList ? <HideListIcon /> : <ShowListIcon />}

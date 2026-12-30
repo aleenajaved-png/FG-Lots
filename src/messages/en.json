@@ -25,17 +25,15 @@
       "loading": "There was an error loading the Map. Please try again later."
     },
     "leadHeat": {
-      "title": "Lead heat map",
+      "title": "Show leads",
       "fewer": "Fewer leads",
-      "more": "More leads",
-      "note": "Approximate areas, sample data",
-      "zoomIn": "Zoom in or open a lot to see where leads are"
+      "more": "More leads"
     }
   },
   "layoutSwitch": {
     "label": "Layout",
-    "a": { "name": "Layout A", "hint": "Heat map shows as soon as a state is open" },
-    "b": { "name": "Layout B", "hint": "Lots first, then the heat map when you zoom in" }
+    "a": { "name": "Layout A", "hint": "Show leads at the top left" },
+    "b": { "name": "Layout B", "hint": "Show leads next to the zoom buttons" }
   },
   "customer": {
     "addressSearch": {

@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl';
 import { LAYOUTS } from '@/lib/constants';
 
-/** Prototype only: compares two ways of revealing the lead heat map. */
+/** Prototype only: compares two places for the "Show leads" switch. */
 export function LayoutSwitch({ layout, onChange }) {
   const t = useTranslations('layoutSwitch');
   return (

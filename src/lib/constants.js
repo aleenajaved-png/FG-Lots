@@ -5,8 +5,9 @@ export const ROWS_PER_PAGE = 30;
 export const VISIBLE_ZIP_CODES = 10;
 
 /**
- * a: the lead heat map shows as soon as a state is open.
- * b: a state first shows its lots in their status colours, and the heat map comes on zooming in.
+ * Where the "Show leads" switch sits. Nothing else differs.
+ * a: top left, next to Full View.
+ * b: bottom right, to the left of the zoom buttons.
  */
 export const LAYOUTS = { a: 'a', b: 'b' };
 

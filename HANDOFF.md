@@ -25,6 +25,9 @@ Buyers browse lots on a map and express interest in one. The API calls lots "mar
 7. Make the heat map clearer and more detailed at every zoom level, with smooth edges between colours.
 8. Try a Layout B, switched from the header: lot counts first, then lots in their status colours with no
    heat, then the heat map as a third layer on zooming in. Layout A stays as it was, for comparison.
+   Replaced by 10.
+9. Rename the heat map switch to "Show leads", move it to the top, and drop the "sample data" note.
+10. Go with Layout A. Layout B is now a copy of A with "Show leads" to the left of the zoom buttons.
 
 ## Run it
 
@@ -68,9 +71,10 @@ The welcome dialog shows once per browser tab session.
   1. `country`: one bubble per state with its number of lots
   2. `state`: every lot boundary, plus the heat map
   3. `market`: one lot's zip codes, plus nearby lots loaded as you pan
-- `src/components/marketplace/LayoutSwitch.jsx` switches layouts, and `/?layout=b` links to one. In B,
-  `LotsMap` gets `heatOnZoom`: heat waits until the user zooms in 1.5 levels (`HEAT_ZOOM_THRESHOLD`,
-  two clicks on +) or opens a lot.
+- `src/components/marketplace/LayoutSwitch.jsx` switches layouts, and `/?layout=b` links to one. The
+  only difference is where "Show leads" sits: top left in A, beside the zoom buttons in B
+  (`leadsByZoom` on `LotsMap`). The earlier B, which held heat back until zooming in, is in git
+  commit `6a16ad9`.
 - Zooming out two steps from where a view settled returns to the level above.
 - Copy is in `src/messages/en.json`. Brand details are in `src/lib/site.js`.
 - Tailwind breakpoints are **max-width**: `md:` means 991px and below.
@@ -85,7 +89,7 @@ The welcome dialog shows once per browser tab session.
   - Zooming in tightens the blur for more detail, but stops at `DETAIL_BLUR_METERS` (250 m).
   - Each area's blur always takes in at least 8 leads (`MIN_LEADS_IN_BLUR`), so a lone lead stays vague.
   Brightness is worked out per lot at each of `HEAT_ZOOMS`, so colours hold steady while zooming.
-- `src/components/map/LeadHeatControl.jsx`: legend and on/off switch. Off restores solid lot colours.
+- `src/components/map/LeadHeatControl.jsx`: "Show leads" switch and legend. Off restores solid lot colours.
 - The country view has no heat map in either layout: boundaries only load once a state is open.
 
 ### Background map
@@ -125,7 +129,8 @@ Known rough edges:
 
 Nothing is half finished. Open questions for the owner:
 
-1. Layout A or Layout B? Once chosen, remove the switch, `useLayout`, `LAYOUTS` and the unused path.
+1. "Show leads" at the top left (A) or beside the zoom buttons (B)? Once chosen, remove the
+   switch, `useLayout`, `LAYOUTS` and `leadsByZoom`.
 2. Should each lot show its number of leads (card, popup and details)? Suggested, not answered yet.
 3. Should the first US map show heat too? It would need totals per state from the API or mock data.
 4. Should the interest form point to a test HubSpot form while this is a prototype?

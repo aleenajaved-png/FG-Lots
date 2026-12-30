@@ -23,10 +23,15 @@ import { ZoomControl } from './ZoomControl';
 const NO_PARAMS = {};
 const INTERACTIVE_LAYERS = ['zip-codes-fill', 'lots-fill'];
 const FIT_PADDING = 45;
+const SINGLE_TOOLBAR = 'top-[24px] left-[24px] xsm:top-[10px] xsm:left-[10px]';
+/**
+ * Stacks when there's no room beside the status legend. On tablets and phones it clears the search
+ * panel, which covers the top of the map and grows as its text wraps.
+ */
+const MAIN_TOOLBAR =
+  'top-[24px] left-[24px] [@media(max-width:1380px)]:flex-col md:top-[96px] xsm:top-[108px] xsm:left-[10px] [@media(max-width:374px)]:top-[134px]';
 /** Zooming out this many levels from where the view settled leaves the current level. */
 const ZOOM_OUT_THRESHOLD = 2;
-/** With `heatOnZoom`, zooming a state in this many levels brings on the lead heat map. */
-const HEAT_ZOOM_THRESHOLD = 1.5;
 
 /** Pins its children's top-left corner to a { lat, lng } point. */
 const Overlay = ({ coordinates, zIndex, children }) => (
@@ -44,11 +49,13 @@ const Overlay = ({ coordinates, zIndex, children }) => (
 /**
  * Three levels: country (count bubble per state) -> state (every lot boundary) -> market (one lot's
  * zip codes, plus surrounding lots as you pan). `single` renders one lot with no controls around it.
- * `heatOnZoom` holds the lead heat map back until the user zooms into a state or opens a lot.
+ * `toolbar` goes in the top-left corner. The leads switch sits next to it, or to the left of the zoom
+ * buttons with `leadsByZoom`.
  */
 export function LotsMap({
   single = false,
-  heatOnZoom = false,
+  leadsByZoom = false,
+  toolbar,
   containerClass,
   legendClass,
   mapView,
@@ -76,7 +83,6 @@ export function LotsMap({
   const [loading, setLoading] = useState(false);
   const [popupLot, setPopupLot] = useState(null);
   const [showHeat, setShowHeat] = useState(true);
-  const [isZoomedIn, setIsZoomedIn] = useState(false);
 
   const nearby = useNearbyLots();
   const hover = useMapHover({ isPaused: popupHovered });
@@ -190,7 +196,6 @@ export function LotsMap({
       map.jumpTo({ center, zoom }, eventData);
     }
     settledZoom.current = map.getZoom();
-    setIsZoomedIn(false);
   }, [map, camera]);
 
   const fetchNearby = () => {
@@ -246,17 +251,18 @@ export function LotsMap({
 
   if (hasFailed) {
     return (
-      <div className="w-full signal-text-s text-center flex justify-center items-center text-wrap p-4">
+      <div className="relative w-full h-full signal-text-s text-center flex justify-center items-center text-wrap p-4">
+        <div className="absolute top-[24px] left-[24px]">{toolbar}</div>
         {t('map.error.loading')}
       </div>
     );
   }
 
-  // Waits for the lot itself, so the heat doesn't flash up while the map is still on the state.
-  const isHeatInReach = !heatOnZoom || isZoomedIn || Boolean(market);
-  const isHeatVisible = showHeat && isHeatInReach;
-  const lotStyle = lotPaint(hover.highlightedLotId, isHeatVisible);
-  const zipCodeStyle = zipCodePaint(searchedZipCode?.code, isHeatVisible);
+  const lotStyle = lotPaint(hover.highlightedLotId, showHeat);
+  const zipCodeStyle = zipCodePaint(searchedZipCode?.code, showHeat);
+  const leadsSwitch = !loading && mapView.level !== MAP_LEVELS.country && (
+    <LeadHeatControl active={showHeat} onToggle={() => setShowHeat(!showHeat)} />
+  );
   const labelLot = lotsById.get(hover.labelLotId);
   const labelZipCode = market?.zipCodes?.find(({ code }) => code === hover.labelZipCode);
 
@@ -292,10 +298,6 @@ export function LotsMap({
           console.error(error);
           if (!map) setHasFailed(true); // Couldn't start at all, e.g. no WebGL.
         }}
-        onZoom={({ target }) => {
-          if (settledZoom.current === null) return;
-          setIsZoomedIn(target.getZoom() >= settledZoom.current + HEAT_ZOOM_THRESHOLD);
-        }}
         onZoomEnd={(event) => {
           if (!event.isProgrammatic) handleUserZoom();
         }}
@@ -323,7 +325,7 @@ export function LotsMap({
           <Layer
             id="lead-heat"
             type="heatmap"
-            paint={isHeatVisible ? leadHeatPaint : hiddenHeatPaint}
+            paint={showHeat ? leadHeatPaint : hiddenHeatPaint}
           />
         </Source>
         <Layer id="lots-line" source="lots" type="line" paint={lotStyle.line} />
@@ -387,13 +389,11 @@ export function LotsMap({
         </div>
       )}
       {map && !loading && <ZoomControl map={map} />}
-      {!loading && mapView.level !== MAP_LEVELS.country && (
-        <LeadHeatControl
-          active={showHeat}
-          inReach={isHeatInReach}
-          onToggle={() => setShowHeat(!showHeat)}
-        />
-      )}
+      <div className={`absolute flex items-start gap-3 ${single ? SINGLE_TOOLBAR : MAIN_TOOLBAR}`}>
+        {toolbar}
+        {!leadsByZoom && leadsSwitch}
+      </div>
+      {leadsByZoom && <div className="absolute bottom-6 right-[62px] xsm:bottom-9">{leadsSwitch}</div>}
       {!single && (
         <MapLegend
           className={legendClass}

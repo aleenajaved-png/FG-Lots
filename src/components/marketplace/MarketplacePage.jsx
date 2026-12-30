@@ -169,7 +169,8 @@ function Marketplace() {
             containerClass="h-full md:h-[calc(100vh-160px)] xsm:h-[calc(100vh-161px)]"
             mapView={mapView}
             queryParams={queryParams}
-            heatOnZoom={layout === LAYOUTS.b}
+            leadsByZoom={layout === LAYOUTS.b}
+            toolbar={<MapListToggle showList={showList} onClick={toggleList} />}
             legendClass={showNotice ? 'sm:top-[36px] xsm:top-[18px]' : 'xsm:top-[0px]'}
             onStatusChange={handleStatusChange}
             onMarketLoad={(market) =>
@@ -183,7 +184,6 @@ function Marketplace() {
             onViewDetails={openDetail}
             onZoomOut={handleZoomOut}
           />
-          <MapListToggle showList={showList} onClick={toggleList} />
         </div>
       </div>
 
@@ -199,6 +199,7 @@ function Marketplace() {
       <LotDetailDialog
         lot={detailLot}
         locked={showInterest}
+        leadsByZoom={layout === LAYOUTS.b}
         onNearbyLotClick={openDetail}
         onClose={closeDetail}
         onSubmitInterest={(lot) => {
